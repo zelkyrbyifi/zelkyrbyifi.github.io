@@ -15,7 +15,7 @@
     .site-wrap { max-width: 1100px; }
 
     /* ── Page layout ── */
-    .characters-page {
+    .locations-page {
       display: flex;
       flex-direction: column;
       gap: 1.2rem;
@@ -339,7 +339,7 @@
       <h1 class="chapter-title-large">Locations</h1>
     </header>
 
-    <div class="characters-page">
+    <div class="locations-page">
 
       <!-- Frame and art rail -->
       <div class="portrait-stage">
@@ -363,7 +363,7 @@
         </div>
       </div>
 
-      <!-- Character info panel -->
+      <!-- Location info panel -->
       <div class="char-info" id="charInfo">
         <div class="char-info-name" id="charName"></div>
         <div class="char-info-role" id="charRole"></div>
@@ -397,9 +397,14 @@
     var cur = new Date().getFullYear(); if (cur > 2025) { document.getElementById('yr-range').textContent = '\u2013' + cur; }
 
     /* Ex arts: ['location-nidze.jpg', 'location-nidze-2.png'] */
-    const CHARACTERS = [
+    const LOCATIONS = [
       {
-        key:  'nidze',
+        key:  'nidze1',
+        name: 'Nidze',
+        role: '???',
+      },
+      {
+        key:  'nidze2',
         name: 'Nidze',
         role: '???',
       },
@@ -407,12 +412,12 @@
 
     // ── Build pill buttons ──
     const pillRow = document.getElementById('charPillRow');
-    CHARACTERS.forEach(char => {
+    LOCATIONS.forEach(loc => {
       const btn = document.createElement('button');
       btn.className = 'char-btn';
-      btn.dataset.key = char.key;
-      btn.textContent = char.name;
-      btn.addEventListener('click', () => selectChar(char.key));
+      btn.dataset.key = loc.key;
+      btn.textContent = loc.name;
+      btn.addEventListener('click', () => selectChar(loc.key));
       pillRow.appendChild(btn);
     });
 
@@ -440,20 +445,20 @@
       ctx.stroke();
     }
 
-    // ── Select character ──
-    let activeChar = null;
+    // ── Select location ──
+    let activeLoc = null;
     let artIndex = 0;
     const DEFAULT_IMG = 'images/location-default.jpg';
 
-    function selectChar(key) {
+    function selectLoc(key) {
       document.querySelectorAll('.char-btn').forEach(b => b.classList.remove('active'));
 
       const base = document.querySelector('.portrait-base');
       const placeholder = document.getElementById('portraitPlaceholder');
 
-      if (activeChar === key) {
+      if (activeLoc === key) {
         // Toggle off — back to the default image
-        activeChar = null;
+        activeLoc = null;
         document.getElementById('charInfo').classList.remove('visible');
         if (base) { base.style.display = ''; base.src = DEFAULT_IMG; }
         placeholder.style.display = '';
@@ -461,7 +466,7 @@
         return;
       }
 
-      activeChar = key;
+      activeLoc = key;
 
       const btn = document.querySelector('[data-key="' + key + '"]');
       if (btn) btn.classList.add('active');
@@ -469,18 +474,18 @@
       artIndex = 0;
       showArt();
 
-      const char = CHARACTERS.find(c => c.key === key);
-      if (char) {
-        document.getElementById('charName').textContent = char.name;
-        document.getElementById('charRole').textContent = char.role;
+      const loc = LOCATIONS.find(l => l.key === key);
+      if (loc) {
+        document.getElementById('charName').textContent = loc.name;
+        document.getElementById('charRole').textContent = loc.role;
         document.getElementById('charInfo').classList.add('visible');
       }
     }
 
     // ── Several pictures per location ──
     function artsFor(key) {
-      const char = CHARACTERS.find(c => c.key === key);
-      return (char && char.arts) || ['location-' + key + '.jpg'];
+      const loc = LOCATIONS.find(l => l.key === key);
+      return (loc && loc.arts) || ['location-' + key + '.jpg'];
     }
 
     function showArt() {
@@ -529,16 +534,16 @@
     }
 
 
-    // ── Arrow navigation through characters ──
+    // ── Arrow navigation through locations ──
     function stepChar(dir) {
-      var idx = CHARACTERS.findIndex(function(c){ return c.key === activeChar; });
+      var idx = LOCATIONS.findIndex(function(l){ return l.key === activeChar; });
       // If nothing selected yet, start at the first (dir>0) or last (dir<0)
       if (idx === -1) {
-        idx = dir > 0 ? 0 : CHARACTERS.length - 1;
+        idx = dir > 0 ? 0 : LOCATIONS.length - 1;
       } else {
-        idx = (idx + dir + CHARACTERS.length) % CHARACTERS.length;
+        idx = (idx + dir + LOCATIONS.length) % LOCATIONS.length;
       }
-      var key = CHARACTERS[idx].key;
+      var key = LOCATIONS[idx].key;
       // selectChar toggles off if same key 
       if (activeChar === key) return;
       // If activeChar is set and we re-trigger toggle, clear first
@@ -556,7 +561,7 @@
     (function () {
       var prev = document.getElementById('charPrev');
       var next = document.getElementById('charNext');
-      if (CHARACTERS.length < 2) {
+      if (LOCATIONS.length < 2) {
         if (prev) prev.classList.add('is-lonely');
         if (next) next.classList.add('is-lonely');
       }
@@ -617,7 +622,7 @@
       if (btnEn) btnEn.classList.toggle('active', !ua);
       if (btnUa) btnUa.classList.toggle('active', ua);
 
-      // Auto-redirect based on saved language — use flag to prevent loops
+      // Auto-redirect based on saved language 
       var saved = localStorage.getItem('zelkyr-lang');
       if (saved && !sessionStorage.getItem('lang-redirected')) {
         var ua = isUAPage();
