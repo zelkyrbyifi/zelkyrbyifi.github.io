@@ -65,10 +65,7 @@
       z-index: 1;
     }
 
-    /* Empty-frame prompt, shown until a location is picked. It sits in the
-       page flow (not on top of an image), so it gives the empty frame its
-       height; the frame itself has no minimum, or a short image would leave
-       a gap beneath it. */
+    /* Empty-frame prompt */
     .loc-placeholder {
       position: relative;
       min-height: 260px;
@@ -278,18 +275,16 @@
     var cur = new Date().getFullYear(); if (cur > 2025) { document.getElementById('yr-range').textContent = '\u2013' + cur; }
 
     /* Optional `arts`: several pictures, cycled with the rail beside the frame.
-       Each one is a filename, or { src, credit } to credit its artist:
-         arts: [
-           { src: 'portrait-nestor.png', credit: 'Anna K.' },
-           'portrait-nestor-2.png',   // no credit shown
-         ],
        Without `arts` the page uses its single default picture and hides the rail. */
     const LOCATIONS = [
       {
         key:  'nidze',
         name: 'Nidze',
         role: '???',
-        arts: ['location-nidze1.jpg', 'location-nidze2.jpg'],
+        arts: [
+          { src: 'location-nidze1.jpg', credit: 'Lethendralis' },
+          { src: 'location-nidze2.jpg', credit: 'Roman Dubina' },
+        ],
       },
     ];
 
