@@ -281,29 +281,40 @@
 
     /* Optional `arts`: several pictures, cycled with the rail beside the frame.
        Each one is a filename, or { src, credit } to credit its artist:
-         arts: [
-           { src: 'portrait-nestor.png', credit: 'Anna K.' },
-           'portrait-nestor-2.png',   // no credit shown
-         ],
        Without `arts` the page uses its single default picture and hides the rail. */
     const CHARACTERS = [
       {
         key:  'lukyan',
         name: 'Luk\'yan',
         role: '???',
-        arts: ['portrait-lukyan.png', 'portrait-lukyan-2.png','portrait-lukyan-3.png','portrait-lukyan-4.png'],
+        arts: [
+          { src: 'portrait-lukyan.png', credit: 'flargie' },
+          { src: 'portrait-lukyan-2.png', credit: 'flargie' },
+          { src: 'portrait-lukyan-3.png', credit: 'flargie' },
+          { src: 'portrait-lukyan-4.png', credit: 'flargie' },
+        ],
       },
       {
         key:  'andrian',
         name: 'Andrian',
         role: '???',
-        arts: ['portrait-andrian.png', 'portrait-andrian-2.png','portrait-andrian-3.png'],
+        arts: [
+          { src: 'portrait-andrian.png', credit: 'flargie & inthesturdust' },
+          { src: 'portrait-andrian-2.png', credit: 'flargie & inthesturdust' },
+          { src: 'portrait-andrian-3.png', credit: 'flargie & inthesturdust' },
+          { src: 'portrait-andrian-4.png', credit: 'flargie & inthesturdust' },
+        ],
       },
       {
         key:  'nestor',
         name: 'Nestor',
         role: '???',
-        arts: ['portrait-nestor.png', 'portrait-nestor-2.png', 'portrait-nestor-3.png', 'portrait-nestor-4.png'],
+        arts: [
+          { src: 'portrait-nestor.png', credit: 'flargie' },
+          { src: 'portrait-nestor-2.png', credit: 'flargie' },
+          { src: 'portrait-nestor-3.png', credit: 'flargie' },
+          { src: 'portrait-nestor-4.png', credit: 'flargie' },
+        ],
       },
     ];
 
