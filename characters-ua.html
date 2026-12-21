@@ -279,31 +279,42 @@
   <script>
     var cur = new Date().getFullYear(); if (cur > 2025) { document.getElementById('yr-range').textContent = '\u2013' + cur; }
 
-    /* Optional `arts`: several pictures, cycled with the rail beside the frame.
+       /* Optional `arts`: several pictures, cycled with the rail beside the frame.
        Each one is a filename, or { src, credit } to credit its artist:
-         arts: [
-           { src: 'portrait-nestor.png', credit: 'Anna K.' },
-           'portrait-nestor-2.png',   // no credit shown
-         ],
        Without `arts` the page uses its single default picture and hides the rail. */
     const CHARACTERS = [
       {
         key:  'lukyan',
-        name: 'Лук\'ян',
+        name: ' Лук\'ян',
         role: '???',
-        arts: ['portrait-lukyan.png', 'portrait-lukyan-2.png','portrait-lukyan-3.png','portrait-lukyan-4.png'],
+        arts: [
+          { src: 'portrait-lukyan.png', credit: 'flargie' },
+          { src: 'portrait-lukyan-2.png', credit: 'flargie' },
+          { src: 'portrait-lukyan-3.png', credit: 'flargie' },
+          { src: 'portrait-lukyan-4.png', credit: 'flargie' },
+        ],
       },
       {
         key:  'andrian',
         name: 'Андріан',
         role: '???',
-        arts: ['portrait-andrian.png', 'portrait-andrian-2.png','portrait-andrian-3.png'],
+        arts: [
+          { src: 'portrait-andrian.png', credit: 'flargie та inthesturdust' },
+          { src: 'portrait-andrian-2.png', credit: 'flargie та inthesturdust' },
+          { src: 'portrait-andrian-3.png', credit: 'flargie та inthesturdust' },
+          { src: 'portrait-andrian-4.png', credit: 'flargie та inthesturdust' },
+        ],
       },
       {
         key:  'nestor',
         name: 'Нестор',
         role: '???',
-        arts: ['portrait-nestor.png', 'portrait-nestor-2.png', 'portrait-nestor-3.png', 'portrait-nestor-4.png'],
+        arts: [
+          { src: 'portrait-nestor.png', credit: 'flargie' },
+          { src: 'portrait-nestor-2.png', credit: 'flargie' },
+          { src: 'portrait-nestor-3.png', credit: 'flargie' },
+          { src: 'portrait-nestor-4.png', credit: 'flargie' },
+        ],
       },
     ];
 
