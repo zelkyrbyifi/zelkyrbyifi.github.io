@@ -1,0 +1,1042 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+/* ── Kyiv Region (Ukrainian display/heading font) ── */
+@font-face {
+  font-family: 'Kyiv Region';
+  src: url('KyivRegion-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Tsybulka (titles) ── */
+@font-face {
+  font-family: 'Tsybulka';
+  src: url('Tsybulka-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Horobets (subtitles, chapter entries, splash UI) ── */
+@font-face {
+  font-family: 'Horobets';
+  src: url('Horobets-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg:         #080705;
+  --border:     #2e2318;
+  --border2:    #4a3520;
+  --text:       #cfc0a0;
+  --muted:      #6b5a3e;
+  --accent:     #b85c20;
+  --gold:       #c8923a;
+  --gold2:      #e8b84a;
+  --gold-dim:   #7a5a22;
+  --font-display: 'Kyiv Region', serif;
+  --font-heading: 'Kyiv Region', serif;
+  --font-body:    'Lora', serif;
+  --font-title:   'Tsybulka', serif;
+  --font-ui:      'Horobets', sans-serif;
+}
+
+/* Exceptions pinned in BOTH languages:
+   the subtitle line and the big chapter heading. */
+.site-subtitle,
+.splash-subtitle { font-family: var(--font-ui) !important; }
+.chapter-title-large { font-family: 'Cinzel Decorative', serif !important; }
+/* Cinzel Decorative is Latin-only — Ukrainian titles use Tsybulka instead.
+   Tsybulka is condensed, so it needs more tracking than the Latin face. */
+html[lang="uk"] .chapter-title-large {
+  font-family: var(--font-title), serif !important;
+  letter-spacing: 0.14em;
+}
+/* Section pages (team, characters, locations, gemstones) are about the book
+   rather than part of it, so their headings use the site's structural face.
+   The extra html/body in the selector is only there to outrank the two
+   language-specific pins above. */
+html body.section-page .chapter-title-large {
+  font-family: var(--font-heading) !important;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.9;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Grain ── */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Border canvases ── */
+.border-canvas {
+  display: block;
+  position: relative;
+  z-index: 10;
+}
+
+canvas { pointer-events: none; }
+
+.border-top,
+.border-bottom {
+  width: 100%;
+  height: 32px;
+}
+
+.border-side {
+  position: fixed;
+  top: 0;
+  width: 28px;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.border-left  { left: 0; }
+.border-right { right: 0; }
+
+/* ── Layout ── */
+.site-wrap {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── Header ── */
+.site-header {
+  text-align: center;
+  padding: 0.5rem 0 3rem;
+  animation: fadeIn 1.4s 0.2s ease both;
+}
+
+.title-rule {
+  height: 1px;
+  margin: 0.6rem auto;
+  width: 80%;
+  background: linear-gradient(to right, transparent, var(--gold-dim), var(--gold2), var(--gold-dim), transparent);
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 12rem);
+  font-weight: 900;
+  color: #cc2244;
+  line-height: 1;
+  text-shadow:
+    0 0 60px #e8b84a44,
+    0 0 120px #c8923a22,
+    0 2px 4px #00000099;
+  letter-spacing: 0.04em;
+}
+
+.site-subtitle {
+  margin-top: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-align: center;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Nav ── */
+.site-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1rem 0 1.8rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  animation: fadeIn 1.4s 0.4s ease both;
+  font-weight: 600;
+  overflow: visible;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.site-nav a:hover { color: var(--gold); }
+.nav-sep {
+  color: var(--gold-dim);
+  /* ornament ligature from Tsybulka — letter-spacing must stay 0 */
+  font-family: var(--font-title), serif;
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+/* ── Ornament bar ── */
+.ornament-bar {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0 2rem;
+  animation: fadeIn 1.4s 0.5s ease both;
+}
+.ornament-bar canvas { max-width: 100%; }
+.ornament-bar--slim { margin: 1.5rem 0; }
+
+/* ── Section head ── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+
+.section-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.section-diamond {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--gold-dim);
+  transform: rotate(45deg);
+}
+
+/* ── Synopsis ── */
+.synopsis {
+  padding: 2rem 2.5rem;
+  animation: fadeIn 1.4s 0.6s ease both;
+  background: #e8d9b8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  border: 1px solid #c4a97a;
+  border-radius: 2px;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 0 40px #00000066, inset 0 0 30px #c8923a0a;
+}
+
+.synopsis p {
+  font-style: italic;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #3a1a0a;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.9;
+}
+
+/* Lora italic draws its em dash short and its apostrophe almost straight,
+   so the synopsis borrows these two marks from a classic serif.
+   The index pages' script wraps them in .punct. */
+.synopsis .punct { font-family: Georgia, 'Times New Roman', serif; }
+
+/* ── Mid rule ── */
+.mid-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.8rem 0;
+}
+.mid-rule span:first-child,
+.mid-rule span:last-child {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border2));
+}
+.mid-rule span:last-child {
+  background: linear-gradient(to left, transparent, var(--border2));
+}
+.mid-glyph {
+  font-size: 0.6rem;
+  color: var(--gold-dim);
+  flex-shrink: 0;
+}
+
+/* ── Book ── */
+.book {
+  margin-bottom: 2.5rem;
+}
+
+.book-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1rem 0.6rem 0;
+  margin-bottom: 0;
+}
+
+/* short centred rule between the title and the epigraph */
+.book-head::after {
+  /* the old hairline rule, now broken in the middle by the kalyna ornament.
+     The two halves are background gradients; the glyph sits between them. */
+  content: '*калина*';
+  font-family: var(--font-title), serif;
+  font-size: 1.3rem;
+  letter-spacing: 0;
+  line-height: 1;
+  color: var(--gold-dim);
+  margin-top: 0.35rem;
+  width: 250px;
+  text-align: center;
+  background:
+    linear-gradient(to right, transparent, var(--border2)) 0 50% / 95px 1px no-repeat,
+    linear-gradient(to left,  transparent, var(--border2)) 100% 50% / 95px 1px no-repeat;
+}
+
+.book-num {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  font-weight: 600;
+}
+
+.book-title {
+  font-family: var(--font-title), serif;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  color: var(--gold);
+  text-align: center;
+}
+/* Both languages share Tsybulka here; the UA line is set a touch larger
+   to match optical weight */
+html[lang="uk"] .book-title {
+  font-size: 1.5rem;
+}
+
+/* Book epigraph — the book's central idea, set quietly so it sits under
+   the title rather than competing with it */
+.book-epigraph {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+  margin: 0.55rem 0 0.9rem;
+}
+
+/* Quote marks live in CSS so the HTML keeps clean, searchable text and each
+   language gets its own convention */
+.book-epigraph::before { content: '\201C'; }
+.book-epigraph::after  { content: '\201D'; }
+html[lang="uk"] .book-epigraph::before { content: '\00AB'; }
+html[lang="uk"] .book-epigraph::after  { content: '\00BB'; }
+
+/* ── Chapter list ── */
+.chapter-list {
+  list-style: none;
+  border-top: 1px solid var(--border2);
+}
+
+.chapter-list li { border-bottom: 1px solid var(--border); }
+
+.chapter-entry {
+  display: grid;
+  grid-template-columns: 2.8rem 1px 1fr auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.2s, padding-left 0.25s;
+  cursor: pointer;
+}
+
+.chapter-entry:hover {
+  background: #1a130d;
+  padding-left: 1.2rem;
+}
+
+.chapter-entry:hover .ch-num { color: var(--gold2); }
+.chapter-entry:hover .ch-title { color: var(--gold); font-family: var(--font-ui); font-size: 0.95rem; }
+.chapter-entry:hover .ch-arrow { opacity: 1; color: var(--gold); }
+
+.ch-num {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-align: right;
+  transition: color 0.2s;
+}
+
+.ch-divider {
+  display: block;
+  width: 1px;
+  height: 1.4rem;
+  background: var(--border2);
+}
+
+.ch-title {
+  font-style: italic;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.ch-arrow {
+  font-size: 0.85rem;
+  color: var(--muted);
+  opacity: 0.4;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.chapter-coming {
+  display: grid;
+  grid-template-columns: 2.8rem 1px 1fr;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 0.6rem;
+  opacity: 0.3;
+  cursor: default;
+}
+
+.chapter-coming .ch-title { font-style: italic; font-size: 0.95rem; }
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 2rem 0 3rem;
+  margin-top: 1rem;
+}
+
+.site-footer canvas {
+  display: block;
+  margin: 0 auto 1rem;
+  opacity: 0.5;
+}
+
+.site-footer p {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+/* ── Chapter page ── */
+.chapter-back {
+  padding: 2rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.chapter-back a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.chapter-back a:hover { color: var(--gold); }
+
+.chapter-header {
+  text-align: center;
+  padding: 2rem 0 1rem;
+  animation: fadeIn 1.2s ease both;
+}
+
+.chapter-title-large {
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  color: var(--gold2);
+  /* h1 defaults to bold; Tsybulka has only a Regular weight, so the browser
+     would fake it and clog the letterforms */
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  margin-top: 0.8rem;
+  text-shadow: 0 0 40px #e8b84a33;
+}
+
+.chapter-body {
+  padding: 0.5rem 0 1rem;
+  animation: fadeIn 1.2s 0.3s ease both;
+}
+
+.chapter-body p {
+  font-size: 1.08rem;
+  margin-bottom: 1.6rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Indent paragraphs after the first, keep spacing too */
+.chapter-body p + p {
+  text-indent: 2em;
+}
+
+.chapter-body p:first-child::first-letter {
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  float: left;
+  line-height: 0.78;
+  margin: 0.08em 0.14em 0 0;
+  color: var(--gold2);
+  text-shadow: 0 0 24px #e8b84a55;
+}
+
+/* When the first paragraph opens with a dialogue dash, a script wraps
+   the dash + first letter in .dialogue-drop so they enlarge together.
+   Suppress the default ::first-letter so it doesn't double up. */
+.chapter-body p:first-child.has-dialogue-drop::first-letter {
+  font-size: inherit;
+  float: none;
+  margin: 0;
+  color: inherit;
+  text-shadow: none;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+.chapter-body .dialogue-drop {
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  float: left;
+  line-height: 0.78;
+  margin: 0.08em 0.14em 0 0;
+  color: var(--gold2);
+  text-shadow: 0 0 24px #e8b84a55;
+  white-space: nowrap;
+}
+
+.chapter-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.chapter-footer-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.chapter-footer-nav a:hover { color: var(--gold); }
+
+/* ── Animation ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive / Mobile ── */
+@media (max-width: 640px) {
+
+  /* Hide side border strips on mobile — too narrow to fit */
+  .border-side { display: none; }
+
+  /* Give content room to breathe without side strips */
+  .site-wrap { padding: 0 1.2rem; }
+
+  /* Title scales via clamp already but cap it sensibly */
+  .site-title { font-size: clamp(2.8rem, 14vw, 5rem); }
+
+  /* Subtitle smaller and tighter */
+  .site-subtitle {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    max-width: 100%;
+  }
+
+  /* Header less bottom padding */
+  .site-header { padding: 0.5rem 0 1.5rem; }
+
+  /* ── Nav: stack vertically ── */
+  .site-nav {
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    padding: 0.8rem 0 1.2rem;
+  }
+
+  /* Hide the separators between nav items on mobile */
+  .nav-sep { display: none; }
+
+  /* Each nav link gets its own row */
+  .nav-link {
+    display: block;
+    padding: 0.4rem 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Dropdown button same treatment */
+  .nav-dropdown { width: 100%; text-align: center; }
+  .nav-dropdown-btn {
+    font-size: 1rem !important;
+    letter-spacing: 0.15em;
+    padding: 0.4rem 0;
+    width: 100%;
+  }
+
+  /* Synopsis parchment block — smaller padding on mobile */
+  .synopsis {
+    padding: 1.2rem 1.2rem;
+    max-width: 100%;
+  }
+
+  .synopsis p {
+    font-size: 1.1rem;
+    max-width: 100%;
+  }
+
+  /* Book title wraps gracefully */
+  .book-head { gap: 0.4rem; padding-top: 0.6rem; }
+  .book-title { font-size: 1.15rem; }
+  html[lang="uk"] .book-title { font-size: 1.3rem; }
+
+  /* Chapter entries — slightly tighter */
+  .chapter-entry { gap: 0.8rem; padding: 1rem 0.4rem; }
+  .chapter-coming { gap: 0.8rem; padding: 1rem 0.4rem; }
+
+  /* Footer */
+  .site-footer { padding: 1.5rem 0 2rem; }
+
+  /* Chapter pages */
+  .chapter-back { padding: 1.2rem 0 0; }
+  .chapter-body p:first-child::first-letter { font-size: 3rem; }
+  .chapter-body .dialogue-drop { font-size: 3rem; }
+}
+
+/* ── Nav dropdown ── */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text);
+  padding: 0;
+  transition: color 0.25s;
+}
+
+.nav-dropdown-btn:hover,
+.nav-dropdown-btn.active { color: var(--gold); }
+
+.nav-dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+/* ── Decorative sun under the nav (index) ──
+   340px on desktop, half the screen width on a phone */
+.sun-img {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+  .sun-img { width: 50vw; }
+}
+
+/* ── Dropdown menu — single complete definition ── */
+.nav-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 280px;
+  background: #12100c;
+  border: 1px solid var(--border2);
+  list-style: none;
+  z-index: 9999;
+  box-shadow: 0 8px 32px #000000aa;
+}
+
+.nav-dropdown-menu.open { display: block; }
+
+.nav-dropdown-menu li {
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-dropdown-menu li:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: 0 1.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-dropdown-menu a:hover {
+  color: var(--gold);
+  background: #1a130d;
+}
+
+/* ── Mobile glossary overlay ── */
+.glossary-overlay { display: none; }
+
+@media (max-width: 640px) {
+  .nav-dropdown-menu { display: none !important; }
+
+  .glossary-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,7,5,0.97);
+    z-index: 500;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .glossary-overlay.open { display: flex; }
+
+  .glossary-overlay-close {
+    position: absolute;
+    top: 1.8rem;
+    right: 1.8rem;
+    background: none;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.5rem 0.9rem;
+    line-height: 1;
+    border-radius: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .glossary-overlay-close:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .glossary-overlay-label {
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .glossary-overlay-list {
+    list-style: none;
+    width: 85%;
+    text-align: center;
+  }
+
+  .glossary-overlay-list li {
+    border-top: 1px solid var(--border2);
+  }
+
+  .glossary-overlay-list li:last-child {
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .glossary-overlay-list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 5rem;
+    width: 100%;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .glossary-overlay-list a:hover {
+    color: var(--gold);
+    background: #1a130d;
+  }
+}
+
+/* ── Chapter pages ── */
+
+/* Scene break: a row of Tsybulka ornaments.
+   letter-spacing must stay 0 or the ligatures won't fire */
+.scene-break {
+  text-align: center;
+  color: var(--gold-dim);
+  font-family: var(--font-title), serif;
+  font-size: 1.6rem;
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 2.5rem 0;
+}
+
+/* Divider after the last paragraph; ornaments.js draws the star */
+.chapter-end {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 3rem 0 2rem;
+}
+.chapter-end-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border2));
+}
+.chapter-end-line:last-child {
+  background: linear-gradient(to left, transparent, var(--border2));
+}
+#chapter-end-star { opacity: 0.6; flex-shrink: 0; }
+
+/* Illustrated word: clicking it shows a small picture button beside it */
+.illus-word {
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-dim);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.illus-word:hover { color: var(--gold2); }
+
+.illus-popup {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 0.25rem;
+  animation: fadeIn 0.15s ease;
+}
+.illus-popup-icon {
+  background: #12100c;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 8px 2px #c8923a44;
+  transition: color 0.2s, border-color 0.2s;
+}
+.illus-popup-icon:hover { color: var(--gold2); border-color: var(--gold); }
+
+/* Full-screen picture opened from the button */
+#illus-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: rgba(8,7,5,0.88);
+  align-items: center;
+  justify-content: center;
+}
+#illus-overlay.open { display: flex; }
+#illus-overlay img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  box-shadow: 0 0 60px #00000099;
+}
+#illus-close {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 3;
+  background: #12100c;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+#illus-close:hover { color: var(--gold); border-color: var(--gold-dim); }
+
+/* ── Language switch (EN | UA, top right of every page; lang.js runs it) ── */
+#lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  position: fixed;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 400;
+}
+.lang-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.4rem;
+  border-radius: 2px;
+  transition: color 0.2s, background 0.2s;
+  color: var(--muted);
+}
+.lang-btn.active {
+  color: var(--gold);
+  background: #1a130d;
+  border: 1px solid var(--border2);
+}
+.lang-btn:hover:not(.active) { color: var(--text); }
+.lang-sep { color: var(--border2); font-size: 0.5rem; }
+
+/* ── Section pages: pills and round arrows ──
+   Shared by characters, locations and gemstones. Each page sets only its
+   own pill size (padding, font-size) on top of these. */
+.pill {
+  background: #12100c;
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.pill:hover {
+  color: var(--text);
+  border-color: var(--gold-dim);
+  background: #1a130d;
+}
+.pill.active {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: #1e1508;
+}
+
+.round-arrow {
+  flex-shrink: 0;
+  background: #12100c;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  line-height: 1;
+  user-select: none;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.round-arrow:hover {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: #1a130d;
+}
+.round-arrow:active { background: #1e1508; }
+
+/* ── Art rail beside the frame: cycles a character's or location's pictures.
+   Each page places the rail itself (grid column, side). ── */
+.art-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.art-rail[hidden] { display: none; }
+
+/* a smaller .round-arrow, turned to point up and down */
+.art-arrow {
+  position: relative;
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.7rem;
+  transform: rotate(90deg);
+}
+/* invisible padding, so the small circle is still easy to hit with a finger */
+.art-arrow::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+}
+
+/* one diamond per picture, threaded on a line; the current one lit */
+.art-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  background: linear-gradient(var(--border2), var(--border2)) center / 1px 100% no-repeat;
+}
+.art-dot { transition: background 0.2s, box-shadow 0.2s; }
+.art-dot.active {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  box-shadow: 0 0 6px #c8923a66;
+}
+
+/* Artist credit under the picture (characters, locations, gemstones) */
+.art-credit {
+  margin-top: -0.6rem;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+.art-credit[hidden] { display: none; }
